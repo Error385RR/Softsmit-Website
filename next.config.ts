@@ -1,10 +1,10 @@
-
+import type { NextConfig } from "next";
 
 // Dev only: extra hosts allowed to load the dev server (e.g. your phone or LAN IP).
 // Set DEV_ORIGINS="172.16.31.21,192.168.1.20" in .env.local. Ignored in production.
 const devOrigins = (process.env.DEV_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean);
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   allowedDevOrigins: devOrigins,
   poweredByHeader: false,
   reactStrictMode: true,
@@ -30,3 +30,4 @@ const nextConfig = {
   },
 };
 
+export default nextConfig;
