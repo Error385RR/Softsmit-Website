@@ -171,7 +171,7 @@ export function QuoteForm({ services, contactMethods }: { services: Service[]; c
         <Field id="budget" label="Budget" hint="A rough number or range is fine." error={errors.budget}>
           {(a) => <input {...a} type="text" maxLength={100} value={values.budget} onChange={(e) => set("budget", e.target.value)} className={inputClass} />}
         </Field>
-        <Field id="preferredContact" label="Preferred contact method" error={errors.preferredContact}>
+        <Field id="preferredContact" label="Preferred contact method" hint="Choose how we should follow up." error={errors.preferredContact}>
           {(a) => (
             <select {...a} value={values.preferredContact} onChange={(e) => set("preferredContact", e.target.value as ContactPreference | "")} className={inputClass}>
               <option value="">No preference</option>

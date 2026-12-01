@@ -14,7 +14,7 @@ export const site = {
   locale: "en",
   dir: "ltr" as "ltr" | "rtl",
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@softsmith.dev",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || undefined,
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || undefined,
   },

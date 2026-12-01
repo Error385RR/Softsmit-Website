@@ -87,12 +87,13 @@ Gmail requires an **App Password** rather than your normal password for this kin
 2. Go to Google Account > Security > **App passwords**, create one (name it "Softsmith website"), and copy the 16-character password.
 3. Add to `.env.local`:
    ```
+   NEXT_PUBLIC_CONTACT_EMAIL=hello@softsmith.dev
    GMAIL_USER=you@gmail.com
    GMAIL_APP_PASSWORD=the16characterpassword
-   QUOTE_TO_EMAIL=you@gmail.com
+   QUOTE_TO_EMAIL=sales@softsmith.dev
    ```
-   `QUOTE_TO_EMAIL` is where requests are delivered — it can be a different address than the sender, or left unset to default to `GMAIL_USER`.
-4. Restart the server. On Vercel, add the same three variables under Project Settings > Environment Variables (mark them **Sensitive**) and redeploy.
+   `QUOTE_TO_EMAIL` is where requests are delivered. Leave it unset to use `sales@softsmith.dev`; Gmail remains the sender. The public email is editable in `/admin` Settings; `NEXT_PUBLIC_CONTACT_EMAIL` is the fallback when no saved value exists.
+4. In Hostinger, set these values under the app’s Website Dashboard > Environment variables, then redeploy. Keep the Gmail app password private.
 
 ### Development mode
 If those three variables aren't set, submissions still succeed — the email is printed to the server console instead of sent. This lets you build and test the form before Gmail is configured, and it's what happens automatically in local development until you add real credentials.

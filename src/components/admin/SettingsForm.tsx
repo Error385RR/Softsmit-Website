@@ -29,7 +29,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
       <fieldset className="space-y-6">
         <legend className="font-display text-2xl font-medium">Contact details</legend>
         <p className="-mt-2 text-sm text-muted">Shown across the public site. Leave a field empty to hide that contact method.</p>
-        <Field id="email" label="Email" error={errors.email}>
+        <Field id="email" label="Email" hint="Public address for general enquiries, such as hello@softsmith.dev." error={errors.email}>
           {(a) => <input {...a} name="email" type="email" inputMode="email" autoComplete="off" value={v.email} onChange={(e) => set("email", e.target.value)} className={inputClass} />}
         </Field>
         <Field id="phone" label="Phone" hint="Include the country code, for example +971 50 123 4567." error={errors.phone}>

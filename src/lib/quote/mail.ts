@@ -4,7 +4,7 @@ import type { QuoteRequest } from "./types";
 function envConfig() {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
-  const to = process.env.QUOTE_TO_EMAIL || user;
+  const to = process.env.QUOTE_TO_EMAIL || "sales@softsmith.dev";
   return user && pass && to ? { user, pass, to } : null;
 }
 
