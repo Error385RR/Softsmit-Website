@@ -1,10 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
 import { getSettings } from "@/lib/settings";
-
-const fraunces = localFont({ src: "./fonts/fraunces.woff2", variable: "--font-fraunces", weight: "500", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { tagline } = await getSettings();
@@ -19,17 +16,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1419" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f5f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#101518" },
   ],
 };
 
 // Runs before first paint so the saved (or system) theme is applied with no flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.locale} dir={site.dir} suppressHydrationWarning className={fraunces.variable}>
+    <html lang={site.locale} dir={site.dir} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
