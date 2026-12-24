@@ -31,9 +31,12 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="brand-hero container-page grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <h1 className="font-display text-[clamp(2.4rem,6vw,4rem)] leading-[1.06] font-medium">{c.hero.headline}</h1>
+          <p className="brand-label mb-6 flex items-center gap-2"><span className="size-1.5 rounded-full bg-accent" /> Independent software studio</p>
+          <h1 className="font-display text-[clamp(2.8rem,5.6vw,5rem)] font-medium">
+            {c.hero.headline.replace("for small businesses.", "")}<span className="text-accent-text">{c.hero.headline.includes("for small businesses.") ? "for small businesses." : ""}</span>
+          </h1>
           <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{c.hero.body}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href={site.cta.primary.href}>{settings.ctaPrimaryLabel}</Button>

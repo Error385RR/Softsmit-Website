@@ -14,7 +14,7 @@ export function Section({ id, title, intro, children, tone = "plain" }: Props) {
   return (
     <section id={id} aria-labelledby={headingId} className={tone === "tinted" ? "border-y border-line bg-surface" : ""}>
       <div className="container-page py-16 sm:py-20">
-        <h2 id={headingId} className="font-display max-w-2xl text-3xl font-medium sm:text-4xl">
+        <h2 id={headingId} className="font-display max-w-2xl text-[clamp(2rem,4vw,3.5rem)] leading-[1.02] font-medium">
           {title}
         </h2>
         {intro ? <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p> : null}
